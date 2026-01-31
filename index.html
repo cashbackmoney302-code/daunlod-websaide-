@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>प्रोफेशनल APK डाउनलोड पेज</title>
+    <style>
+        /* --- गूगल फ़ॉन्ट --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+        /* --- बेसिक रीसेट और स्टाइलिंग --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            overflow-y: auto; 
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: #ecf0f1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            transform-style: preserve-3d;
+            perspective: 1200px;
+            position: relative;
+        }
+
+        /* --- मुख्य कार्ड कंटेनर --- */
+        .card {
+            background: rgba(44, 62, 80, 0.85);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 2.5rem 2rem;
+            width: 100%;
+            max-width: 750px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform-style: preserve-3d;
+            transition: transform 0.6s ease-in-out;
+            position: relative;
+            z-index: 1;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+
+        .card:hover {
+            transform: rotateY(5deg) rotateX(2deg) scale(1.01);
+        }
+
+        /* --- इनपुट फ़ॉर्म स्टाइलिंग --- */
+        #uploadFormSection { text-align: left; }
+        #uploadFormSection h2 { font-size: 2rem; margin-bottom: 1.8rem; font-weight: 700; text-shadow: 0 3px 6px rgba(0,0,0,0.4); transform: translateZ(15px); }
+        .input-group { margin-bottom: 1.8rem; transform: translateZ(8px); }
+        .input-group label { display: block; margin-bottom: 0.7rem; font-weight: 600; color: #bdc3c7; font-size: 1.1rem; }
+        .input-group input[type="text"], .input-group textarea { width: 100%; padding: 14px 18px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.15); background-color: rgba(0, 0, 0, 0.25); color: #ecf0f1; font-family: 'Poppins', sans-serif; font-size: 1rem; transition: all 0.3s ease; box-shadow: inset 0 2px 5px rgba(0,0,0,0.3); }
+        .input-group input[type="text"]:focus, .input-group textarea:focus { outline: none; border-color: #3498db; box-shadow: 0 0 0 4px rgba(52, 152, 219, 0.6); background-color: rgba(0, 0, 0, 0.35); }
+        .input-group textarea { min-height: 120px; resize: vertical; }
+        .input-group input[type="file"] { display: block; width: 100%; font-size: 1rem; padding: 10px 0; border: none; background: transparent; color: #ecf0f1; cursor: pointer; }
+        .input-group input[type="file"]::-webkit-file-upload-button { background-color: #3498db; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; margin-right: 15px; transition: background-color 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .input-group input[type="file"]::-webkit-file-upload-button:hover { background-color: #2980b9; }
+        .file-name-display { display: block; margin-top: 8px; font-size: 0.95rem; color: #bdc3c7; }
+        .preview-img { max-width: 120px; max-height: 120px; border-radius: 15px; margin-top: 15px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3); object-fit: cover; transform: translateZ(5px); display: block; margin-left: auto; margin-right: auto; }
+        .screenshots-preview-grid { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; justify-content: center; }
+        .screenshots-preview-grid img { width: 100px; height: 100px; object-fit: cover; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); transform: translateZ(5px); }
+
+        /* --- कवर फोटो कंटेनर --- */
+        #displayCoverPhotoContainer { width: calc(100% + 80px); margin-left: -40px; margin-right: -40px; height: 120px; border-radius: 15px; overflow: hidden; transform: translateZ(10px); box-shadow: 0 10px 20px rgba(0,0,0,0.4); margin-bottom: 2rem; background-color: rgba(0,0,0,0.3); position: relative; clip-path: polygon(-5% 0%, 105% 0%, 95% 100%, 5% 100%); }
+        #displayCoverPhoto { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+        /* --- ऐप लोगो --- */
+        #displayAppLogo { width: 150px; height: 150px; margin: -75px auto 1.8rem; background-color: rgba(44, 62, 80, 0.9); border-radius: 35px; border: 3px solid rgba(255,255,255,0.5); box-shadow: 0 5px 15px rgba(0,0,0,0.5); display: flex; justify-content: center; align-items: center; overflow: hidden; transform: translateZ(30px); position: relative; z-index: 3; }
+        #displayAppLogo svg { width: 70px; height: 70px; fill: #ecf0f1; }
+        #displayAppLogo img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* --- शीर्षक (ऐप का नाम) --- */
+        #displayAppName { font-size: 2.8rem; margin-bottom: 1.5rem; font-weight: 700; text-shadow: 0 4px 8px rgba(0,0,0,0.5); transform: translateZ(20px); }
+
+        /* --- 'बेस्ट अर्निंग ऐप' बैनर --- */
+        #earningBanner { background: linear-gradient(90deg, #f0932b, #eb4d4b); color: #fff; font-weight: 700; font-size: 1.2rem; padding: 10px 20px; border-radius: 10px; display: inline-block; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4); transform: translateZ(25px); text-transform: uppercase; letter-spacing: 1px; animation: pulse-banner 3s infinite ease-in-out; }
+        @keyframes pulse-banner { 0% { transform: translateZ(25px) scale(1); opacity: 1; } 50% { transform: translateZ(30px) scale(1.02); opacity: 0.9; } 100% { transform: translateZ(25px) scale(1); opacity: 1; } }
+        
+        /* --- एक्शन बटन (डाउनलोड/शेयर) --- */
+        .action-buttons-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 1.5rem;
+            margin-bottom: 2.5rem;
+            transform: translateZ(15px);
+        }
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            /* नया एनीमेशन जोड़ा गया */
+            animation: zoom-and-jiggle 2.5s infinite ease-in-out;
+        }
+        .action-btn:hover {
+            /* होवर पर एनीमेशन रोकें */
+            animation-play-state: paused;
+            background: rgba(0, 0, 0, 0.7);
+            transform: translateY(-2px) scale(1.05);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+        }
+        .action-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: #fff;
+        }
+
+        /* नया ज़ूम और जiggle एनीमेशन */
+        @keyframes zoom-and-jiggle {
+            0%, 100% {
+                transform: scale(1) rotate(0);
+            }
+            25% {
+                transform: scale(1.03) rotate(-2deg);
+            }
+            50% {
+                transform: scale(0.97) rotate(0deg);
+            }
+            75% {
+                transform: scale(1.03) rotate(2deg);
+            }
+        }
+
+        /* --- स्क्रीनशॉट कंटेनर --- */
+        #displayScreenshots { display: flex; overflow-x: auto; gap: 20px; padding: 15px; border-radius: 15px; background-color: rgba(0, 0, 0, 0.2); box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.4); -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; justify-content: flex-start; transform: translateZ(12px); }
+        #displayScreenshots::-webkit-scrollbar { height: 10px; }
+        #displayScreenshots::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.1); border-radius: 10px; }
+        #displayScreenshots::-webkit-scrollbar-thumb { background-color: #3498db; border-radius: 10px; border: 3px solid rgba(44, 62, 80, 0.85); }
+        #displayScreenshots img { flex-shrink: 0; width: 150px; height: 260px; object-fit: cover; border-radius: 12px; border: 2px solid rgba(255, 255, 255, 0.25); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5); transform: translateZ(8px); transition: transform 0.4s ease-in-out, box-shadow 0.4s ease-in-out; scroll-snap-align: center; }
+        #displayScreenshots img:hover { transform: translateZ(15px) scale(1.05); box-shadow: 0 12px 25px rgba(0, 0, 0, 0.6); }
+
+        /* --- मुख्य डाउनलोड बटन --- */
+        .btn { display: inline-block; width: 100%; padding: 18px 35px; border-radius: 60px; text-decoration: none; color: #fff; font-weight: 600; font-size: 1.25rem; cursor: pointer; transition: all 0.3s ease; border: none; box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); transform-style: preserve-3d; transform: translateZ(25px); margin-top: 2.5rem; }
+        .upload-btn { background: linear-gradient(135deg, #27ae60, #2ecc71); }
+        .upload-btn:hover { transform: translateZ(30px) scale(1.04); box-shadow: 0 15px 25px rgba(46, 204, 113, 0.5); }
+        .download-btn { background: linear-gradient(135deg, #2980b9, #3498db); text-align: center; animation: pulse-zoom 2s infinite alternate; }
+        .download-btn:hover { animation-play-state: paused; transform: translateZ(30px) scale(1.04); box-shadow: 0 15px 25px rgba(52, 152, 219, 0.5); }
+        @keyframes pulse-zoom { 0% { transform: translateZ(25px) scale(1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); } 50% { transform: translateZ(30px) scale(1.03); box-shadow: 0 15px 25px rgba(52, 152, 219, 0.5); } 100% { transform: translateZ(25px) scale(1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); } }
+        .download-btn.clicked { animation: button-press 0.2s ease-out forwards; }
+        @keyframes button-press { 0% { transform: translateZ(25px) scale(1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); } 50% { transform: translateZ(15px) scale(0.95); box-shadow: 0 5px 10px rgba(0, 0, 0, 0.3); } 100% { transform: translateZ(25px) scale(1); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4); } }
+        
+        /* --- ऐप विवरण --- */
+        #displayAppDescription { font-size: 1.15rem; color: #e0e0e0; margin-top: 2.5rem; line-height: 1.8; text-align: justify; transform: translateZ(12px); background: linear-gradient(45deg, rgba(52, 152, 219, 0.2), rgba(44, 62, 80, 0.4)); padding: 25px; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.08); box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3); }
+
+        /* --- Hidden Class --- */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- Input Form Section (Visible initially) -->
+        <div id="uploadFormSection">
+            <h2>अपनी ऐप जानकारी दर्ज करें</h2>
+            <div class="input-group">
+                <label for="appNameInput">ऐप का नाम</label>
+                <input type="text" id="appNameInput" placeholder="जैसे: Story TV" required>
+            </div>
+            <div class="input-group">
+                <label for="coverPhotoUploader">कवर फोटो (बैनर जैसी चौड़ी इमेज)</label>
+                <input type="file" id="coverPhotoUploader" accept="image/*">
+                <img id="coverPhotoPreviewImg" class="preview-img hidden" alt="कवर फोटो प्रीव्यू">
+            </div>
+            <div class="input-group">
+                <label for="appLogoUploader">ऐप का लोगो</label>
+                <input type="file" id="appLogoUploader" accept="image/*">
+                <img id="logoPreviewImg" class="preview-img hidden" alt="लोगो प्रीव्यू">
+            </div>
+            <div class="input-group">
+                <label for="appDescriptionInput">ऐप की जानकारी</label>
+                <textarea id="appDescriptionInput" placeholder="ऐप के बारे में संक्षिप्त विवरण" required></textarea>
+            </div>
+            <div class="input-group">
+                <label for="appScreenshotsUploader">ऐप के स्क्रीनशॉट (कई, पोर्ट्रेट)</label>
+                <input type="file" id="appScreenshotsUploader" accept="image/*" multiple>
+                <div id="screenshotsPreviewContainer" class="screenshots-preview-grid"></div>
+            </div>
+            <div class="input-group">
+                <label for="apkUploader">APK फ़ाइल</label>
+                <input type="file" id="apkUploader" accept=".apk" required>
+                <span id="apkFileNameDisplay" class="file-name-display"></span>
+            </div>
+            <button id="generatePageBtn" class="btn upload-btn">डाउनलोड पेज बनाएं</button>
+        </div>
+
+        <!-- Display Page Section (Hidden initially) -->
+        <div id="displayPageSection" class="hidden">
+            <div id="displayCoverPhotoContainer">
+                <img id="displayCoverPhoto" class="hidden" alt="कवर फोटो">
+            </div>
+            <div id="displayAppLogo">
+                <svg id="defaultAppLogoSvg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19,20H5V4H19M19,2H5A2,2 0 0,0 3,4V20A2,2 0 0,0 5,22H19A2,2 0 0,0 21,20V4A2,2 0 0,0 19,2M13,18H11V16H13M8.5,13.5L7,12L10,9L13,12L11.5,13.5L10,12M17,12L15.5,13.5L14,12L17,9L20,12L18.5,13.5L17,12Z" /></svg>
+                <img id="displayAppLogoImg" class="hidden" alt="ऐप लोगो">
+            </div>
+            
+            <h1 id="displayAppName"></h1>
+            <div id="earningBanner">बेस्ट अर्निंग ऐप</div>
+
+            <!-- एक्शन बटन (डाउनलोड/शेयर) -->
+            <div class="action-buttons-container">
+                <a href="#" id="actionDownloadBtn" class="action-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M5,20H19V18H5M19,9H15V3H9V9H5L12,16L19,9Z"/></svg>
+                    <span>डाउनलोड</span>
+                </a>
+                <a href="#" id="actionShareBtn" class="action-btn">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18,16.08C17.24,16.08 16.56,16.38 16.04,16.85L8.91,12.7C8.96,12.47 9,12.24 9,12C9,11.76 8.96,11.53 8.91,11.3L16.04,7.15C16.56,7.62 17.24,7.92 18,7.92C19.66,7.92 21,6.58 21,5C21,3.42 19.66,2 18,2C16.34,2 15,3.42 15,5C15,5.24 15.04,5.47 15.09,5.7L7.96,9.85C7.44,9.38 6.76,9.08 6,9.08C4.34,9.08 3,10.42 3,12C3,13.58 4.34,14.92 6,14.92C6.76,14.92 7.44,14.62 7.96,14.15L15.09,18.3C15.04,18.53 15,18.76 15,19C15,20.58 16.34,21.92 18,21.92C19.66,21.92 21,20.58 21,19C21,17.42 19.66,16.08 18,16.08Z"/></svg>
+                    <span>शेयर</span>
+                </a>
+            </div>
+
+            <!-- स्क्रीनशॉट गैलरी -->
+            <div id="displayScreenshots">
+                <!-- Uploaded screenshots will be inserted here -->
+            </div>
+
+            <!-- मुख्य डाउनलोड बटन -->
+            <a id="downloadLink" class="btn download-btn">अभी डाउनलोड करें</a>
+
+            <p id="displayAppDescription"></p>
+        </div>
+    </div>
+
+    <script>
+        // --- Element Selection ---
+        const uploadFormSection = document.getElementById('uploadFormSection');
+        const displayPageSection = document.getElementById('displayPageSection');
+        const appNameInput = document.getElementById('appNameInput');
+        const coverPhotoUploader = document.getElementById('coverPhotoUploader');
+        const coverPhotoPreviewImg = document.getElementById('coverPhotoPreviewImg');
+        const appLogoUploader = document.getElementById('appLogoUploader');
+        const logoPreviewImg = document.getElementById('logoPreviewImg');
+        const appDescriptionInput = document.getElementById('appDescriptionInput');
+        const appScreenshotsUploader = document.getElementById('appScreenshotsUploader');
+        const screenshotsPreviewContainer = document.getElementById('screenshotsPreviewContainer');
+        const apkUploader = document.getElementById('apkUploader');
+        const apkFileNameDisplay = document.getElementById('apkFileNameDisplay');
+        const generatePageBtn = document.getElementById('generatePageBtn');
+        const displayCoverPhotoContainer = document.getElementById('displayCoverPhotoContainer');
+        const displayCoverPhoto = document.getElementById('displayCoverPhoto');
+        const displayAppLogo = document.getElementById('displayAppLogo');
+        const defaultAppLogoSvg = document.getElementById('defaultAppLogoSvg');
+        const displayAppLogoImg = document.getElementById('displayAppLogoImg');
+        const earningBanner = document.getElementById('earningBanner');
+        const displayAppName = document.getElementById('displayAppName');
+        const displayAppDescription = document.getElementById('displayAppDescription');
+        const displayScreenshots = document.getElementById('displayScreenshots');
+        const downloadLink = document.getElementById('downloadLink');
+
+        const actionDownloadBtn = document.getElementById('actionDownloadBtn');
+        const actionShareBtn = document.getElementById('actionShareBtn');
+
+        let createdObjectURLs = [];
+        let screenshotInterval;
+        const slideDuration = 3000;
+
+        function revokeExistingObjectURL(url) {
+            if (url && url.startsWith('blob:')) {
+                URL.revokeObjectURL(url);
+                const index = createdObjectURLs.indexOf(url);
+                if (index > -1) {
+                    createdObjectURLs.splice(index, 1);
+                }
+            }
+        }
+
+        coverPhotoUploader.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                revokeExistingObjectURL(coverPhotoPreviewImg.src);
+                const url = URL.createObjectURL(file);
+                coverPhotoPreviewImg.src = url;
+                coverPhotoPreviewImg.classList.remove('hidden');
+                createdObjectURLs.push(url);
+            } else {
+                coverPhotoPreviewImg.src = '';
+                coverPhotoPreviewImg.classList.add('hidden');
+            }
+        });
+
+        appLogoUploader.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                revokeExistingObjectURL(logoPreviewImg.src);
+                const url = URL.createObjectURL(file);
+                logoPreviewImg.src = url;
+                logoPreviewImg.classList.remove('hidden');
+                defaultAppLogoSvg.classList.add('hidden');
+                createdObjectURLs.push(url);
+            } else {
+                logoPreviewImg.src = '';
+                logoPreviewImg.classList.add('hidden');
+                defaultAppLogoSvg.classList.remove('hidden');
+            }
+        });
+
+        appScreenshotsUploader.addEventListener('change', function(event) {
+            Array.from(screenshotsPreviewContainer.children).forEach(child => revokeExistingObjectURL(child.src));
+            screenshotsPreviewContainer.innerHTML = ''; 
+            const files = event.target.files;
+            if (files.length > 0) {
+                Array.from(files).forEach(file => {
+                    const url = URL.createObjectURL(file);
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = "स्क्रीनशॉट प्रीव्यू";
+                    screenshotsPreviewContainer.appendChild(img);
+                    createdObjectURLs.push(url);
+                });
+            }
+        });
+
+        apkUploader.addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                apkFileNameDisplay.textContent = `चुनी गई फ़ाइल: ${file.name}`;
+            } else {
+                apkFileNameDisplay.textContent = '';
+            }
+        });
+
+        generatePageBtn.addEventListener('click', function() {
+            const appName = appNameInput.value.trim();
+            const appDescription = appDescriptionInput.value.trim();
+            const coverPhotoFile = coverPhotoUploader.files[0];
+            const logoFile = appLogoUploader.files[0];
+            const screenshotFiles = appScreenshotsUploader.files;
+            const apkFile = apkUploader.files[0];
+
+            if (!appName || !appDescription || !apkFile) {
+                alert('कृपया ऐप का नाम, जानकारी और APK फ़ाइल भरें।');
+                return;
+            }
+
+            if (coverPhotoFile) {
+                revokeExistingObjectURL(displayCoverPhoto.src);
+                const coverUrl = URL.createObjectURL(coverPhotoFile);
+                displayCoverPhoto.src = coverUrl;
+                displayCoverPhoto.classList.remove('hidden');
+                createdObjectURLs.push(coverUrl);
+            } else {
+                displayCoverPhoto.classList.add('hidden');
+                displayCoverPhoto.src = '';
+            }
+
+            if (logoFile) {
+                revokeExistingObjectURL(displayAppLogoImg.src);
+                const logoUrl = URL.createObjectURL(logoFile);
+                displayAppLogoImg.src = logoUrl;
+                displayAppLogoImg.classList.remove('hidden');
+                defaultAppLogoSvg.classList.add('hidden');
+                createdObjectURLs.push(logoUrl);
+            } else {
+                displayAppLogoImg.classList.add('hidden');
+                displayAppLogoImg.src = '';
+                defaultAppLogoSvg.classList.remove('hidden');
+            }
+
+            displayAppName.textContent = appName;
+            displayAppDescription.textContent = appDescription;
+
+            Array.from(displayScreenshots.children).forEach(child => revokeExistingObjectURL(child.src));
+            displayScreenshots.innerHTML = ''; 
+            if (screenshotFiles.length > 0) {
+                Array.from(screenshotFiles).forEach(file => {
+                    const url = URL.createObjectURL(file);
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = "ऐप स्क्रीनशॉट";
+                    displayScreenshots.appendChild(img);
+                    createdObjectURLs.push(url);
+                });
+            }
+
+            if (apkFile) {
+                revokeExistingObjectURL(downloadLink.href);
+                const apkUrl = URL.createObjectURL(apkFile);
+                downloadLink.href = apkUrl;
+                downloadLink.download = apkFile.name;
+                downloadLink.classList.remove('hidden');
+                actionDownloadBtn.href = apkUrl;
+                actionDownloadBtn.download = apkFile.name;
+                createdObjectURLs.push(apkUrl);
+            } else {
+                downloadLink.classList.add('hidden');
+                downloadLink.href = '#';
+                downloadLink.download = '';
+                actionDownloadBtn.href = '#';
+                actionDownloadBtn.download = '';
+            }
+
+            uploadFormSection.classList.add('hidden');
+            displayPageSection.classList.remove('hidden');
+            startScreenshotSlideshow();
+        });
+
+        downloadLink.addEventListener('click', function(event) {
+            this.classList.add('clicked');
+            setTimeout(() => {
+                this.classList.remove('clicked');
+            }, 200);
+        });
+
+        actionShareBtn.addEventListener('click', async (event) => {
+            event.preventDefault();
+            const appName = displayAppName.textContent;
+            const shareData = {
+                title: appName,
+                text: `यह शानदार ऐप देखें: ${appName}`,
+                url: window.location.href,
+            };
+            if (navigator.share) {
+                try {
+                    await navigator.share(shareData);
+                } catch (err) {
+                    console.error('शेयर करने में त्रुटि:', err);
+                }
+            } else {
+                alert('आपका ब्राउज़र शेयर सुविधा का समर्थन नहीं करता है। कृपया लिंक को मैन्युअल रूप से कॉपी करें।');
+            }
+        });
+
+        let currentSlideIndex = 0;
+        function startScreenshotSlideshow() {
+            stopScreenshotSlideshow();
+            const screenshots = displayScreenshots.querySelectorAll('img');
+            if (screenshots.length <= 1) {
+                displayScreenshots.scrollLeft = 0;
+                return;
+            }
+            if (displayScreenshots && screenshots.length > 0) {
+                currentSlideIndex = 0;
+                screenshots[currentSlideIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                screenshotInterval = setInterval(() => {
+                    currentSlideIndex++;
+                    if (currentSlideIndex >= screenshots.length) {
+                        currentSlideIndex = 0;
+                    }
+                    screenshots[currentSlideIndex].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                }, slideDuration);
+                displayScreenshots.addEventListener('mouseenter', stopScreenshotSlideshow);
+                displayScreenshots.addEventListener('mouseleave', startScreenshotSlideshow);
+            }
+        }
+
+        function stopScreenshotSlideshow() {
+            clearInterval(screenshotInterval);
+            displayScreenshots.removeEventListener('mouseenter', stopScreenshotSlideshow);
+            displayScreenshots.removeEventListener('mouseleave', startScreenshotSlideshow);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            displayPageSection.classList.add('hidden');
+            uploadFormSection.classList.remove('hidden');
+            stopScreenshotSlideshow();
+        });
+    </script>
+</body>
+</html>
